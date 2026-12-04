@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Dive Party",
+  "version": "0.1.0",
+  "description": "Play the Krillion daily dive with friends and see how deep everyone gets, live.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*.firebaseio.com/*",
+    "https://*.firebasedatabase.app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://krillion.io/*"],
+      "js": ["reader.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
